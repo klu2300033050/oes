@@ -1,34 +1,28 @@
 import React from "react";
-import { useCart } from "../context/CartContext";
+import { useExam } from "../context/ExamContext";
 import "./style.css"
 
-const PaymentHistory = () => {
-  const { paymentHistory } = useCart();
+const Orders = () => {
+  const { examHistory } = useExam();
 
   return (
-    <div className="history-container">
-      <h2>Payment History</h2>
-      {paymentHistory.length === 0 ? (
-        <p>No past payments</p>
+    <div className="dashboard">
+      <h2>Exam History</h2>
+      {examHistory.length === 0 ? (
+        <p>No exam history available</p>
       ) : (
-        <ul>
-          {paymentHistory.map((transaction) => (
-            <li key={transaction.id}>
-              <p><strong>Transaction Date:</strong> {transaction.date}</p>
-              <ul>
-                {transaction.items.map((item) => (
-                  <li key={item.id}>
-                    {item.name} - ${item.price}
-                  </li>
-                ))}
-              </ul>
-              <hr />
-            </li>
+        <div className="results-list">
+          {examHistory.map((result) => (
+            <div key={result.id} className="result-item">
+              <h4>{result.examName}</h4>
+              <p>Score: {result.score}%</p>
+              <p>Submitted: {result.submittedAt}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
 };
 
-export default PaymentHistory;
+export default Orders;

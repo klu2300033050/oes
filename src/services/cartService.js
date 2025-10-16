@@ -1,32 +1,33 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8080/api/cart";
+const API_URL = "http://localhost:8080/api/enrollments";
 
-const API_BASE = "http://localhost:8080/api/cart";
+const API_BASE = "http://localhost:8080/api/enrollments";
 
-export const addToCart = async (userId, productId) => {
-  return await axios.post(`${API_BASE}/add`, {
+export const enrollInExam = async (userId, examId) => {
+  return await axios.post(`${API_BASE}/enroll`, {
     userId,
-    productId,
-    quantity: 1
+    examId
   });
 };
 
-export const getCartItems = async (userId) => {
+export const getEnrolledExams = async (userId) => {
   const response = await axios.get(`${API_BASE}/user/${userId}`);
   return response.data;
 };
 
-export const clearCart = async (userId) => {
-  return await axios.delete(`${API_BASE}/clear/${userId}`);
+export const unenrollFromExam = async (userId, examId) => {
+  return await axios.delete(`${API_BASE}/unenroll/${userId}/${examId}`);
 };
 
-// Remove Cart Item
-export const removeCartItem = async (cartItemId) => {
+// Get exam enrollment status
+export const getEnrollmentStatus = async (userId, examId) => {
     try {
-        await axios.delete(`${API_URL}/remove/${cartItemId}`);
+        const response = await axios.get(`${API_URL}/status/${userId}/${examId}`);
+        return response.data;
     } catch (error) {
-        console.error("Error removing item from cart", error);
+        console.error("Error getting enrollment status", error);
+        return false;
     }
 };
 

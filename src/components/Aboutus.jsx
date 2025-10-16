@@ -5,42 +5,47 @@ import { Link, Outlet } from "react-router-dom";
 const AboutUs = () => {
   return (
     <div className="about-container">
-      <h2>About Our Electronic Store</h2>
+      <h2>About Our Online Examination System</h2>
       <p>
-        Welcome to our E-Commerce platform, your one-stop shop for the latest and greatest in electronics!
-        We specialize in high-quality products, including computers, mobiles, laptops, and accessories.
+        Welcome to our comprehensive Online Examination System! We provide a modern, secure, and user-friendly platform 
+        for conducting online exams, assessments, and evaluations. Our system supports both students and teachers with 
+        advanced features for exam management, real-time monitoring, and detailed analytics.
       </p>
 
       <div className="about-grid">
-      <Link to="/computers">
         <div className="about-item">        
-          <img src="computers.jpeg" alt="Computers" />
-          <h3>Computers</h3>
-          <p>Find the best computers for gaming, work, and personal use.</p>
+          <h3>For Students</h3>
+          <p>Take exams online with real-time timer, question navigation, and instant results. Access your exam history and performance analytics.</p>
         </div>
-        </Link>
 
-        <Link to="/mobiles">
         <div className="about-item">
-          <img src="mobiles.jpeg" alt="Mobiles" />
-          <h3>Mobiles</h3>
-          <p>Latest smartphones from top brands at unbeatable prices.</p>
+          <h3>For Teachers</h3>
+          <p>Create and manage exams easily. Monitor student performance, generate reports, and track progress with detailed analytics.</p>
         </div>
-        </Link>
-        <Link to="/laptops">
+        
         <div className="about-item">
-          <img src="laptops.jpeg" alt="Laptops" />
-          <h3>Laptops</h3>
-          <p>Powerful laptops for professionals, students, and gamers.</p>
+          <h3>Secure & Reliable</h3>
+          <p>Our platform ensures exam integrity with secure authentication, time-bound sessions, and comprehensive result tracking.</p>
         </div>
-        </Link>
-        <Link to="/pendrives">
+        
         <div className="about-item">
-          <img src="accessories.jpg" alt="Accessories" />
-          <h3>Accessories</h3>
-          <p>Find the best accessories like pendrives, keyboards, and more.</p>
+          <h3>User-Friendly</h3>
+          <p>Intuitive interface designed for ease of use. Both students and teachers can navigate the system effortlessly.</p>
         </div>
-        </Link>
+      </div>
+
+      <div className="features-section">
+        <h3>Key Features</h3>
+        <ul className="features-list">
+          <li>Multiple Choice Questions (MCQ) support</li>
+          <li>Real-time exam timer and countdown</li>
+          <li>Question navigation and review</li>
+          <li>Instant result calculation and feedback</li>
+          <li>Exam enrollment and management</li>
+          <li>Performance analytics and reporting</li>
+          <li>Role-based access control (Student/Teacher)</li>
+          <li>Secure authentication and session management</li>
+        </ul>
       </div>
     </div>
   );

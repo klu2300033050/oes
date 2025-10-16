@@ -1,9 +1,9 @@
 {
-  "name": "ecommerce",
+  "name": "online-examination-system",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "github.com/klu2300033050/S118_CICD.git",
+  "homepage": "github.com/yourusername/online-examination-system.git",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,33 +1,37 @@
 import React from "react";
-import { useCart } from "../context/CartContext";
+import { useExam } from "../context/ExamContext";
 import { useNavigate } from "react-router-dom";
 import "./style.css"
 
 const Cart = () => {
-  const { cartItems, removeFromCart } = useCart();
+  const { enrolledExams, unenrollFromExam } = useExam();
   const navigate = useNavigate();
 
-  const handleCheckout = () => {
-    navigate("/payment"); // Navigate to Payment Page
+  const handleStartExam = (exam) => {
+    navigate(`/app/exam/${exam.id}`);
   };
 
   return (
-    <div className="cart-container">
-      <h2>Shopping Cart</h2>
-      {cartItems.length === 0 ? (
-        <p>Your cart is empty</p>
+    <div className="dashboard">
+      <h2>Enrolled Exams</h2>
+      {enrolledExams.length === 0 ? (
+        <p>You haven't enrolled in any exams yet.</p>
       ) : (
-        <>
-          {cartItems.map((item) => (
-            <div key={item.id} className="cart-item">
-              <img src={`http://localhost:8080/api/products/images/${item.imagePath}`} alt={item.name} />
-              <h4>{item.name}</h4>
-              <p>${item.price}</p>
-              <button onClick={() => removeFromCart(item.id)}>Remove</button>
+        <div className="exam-list">
+          {enrolledExams.map((exam) => (
+            <div key={exam.id} className="exam-item">
+              <h4>{exam.name}</h4>
+              <p>{exam.description}</p>
+              <p>Duration: {exam.duration} minutes</p>
+              <button onClick={() => handleStartExam(exam)} className="btn-success">
+                Start Exam
+              </button>
+              <button onClick={() => unenrollFromExam(exam.id)} className="btn-danger">
+                Unenroll
+              </button>
             </div>
           ))}
-          <button onClick={handleCheckout}>Proceed to Checkout</button>
-        </>
+        </div>
       )}
     </div>
   );
